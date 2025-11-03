@@ -1,0 +1,21 @@
+version: "3.9"
+
+services:
+  discord-bot:
+    build: ./bot
+    container_name: discord-bot
+    restart: always
+    network_mode: host  # Nécessaire pour Wake-on-LAN
+    environment:
+      - DISCORD_TOKEN=${DISCORD_TOKEN}
+      - SERVER_IP=${SERVER_IP}
+      - SERVER_MAC=${SERVER_MAC}
+      - SSH_USER=${SSH_USER}
+      - SSH_KEY_PATH=/root/.ssh/id_minecraft_bot
+    volumes:
+      - ./ssh_keys/id_minecraft_bot:/root/.ssh/id_minecraft_bot:ro
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
